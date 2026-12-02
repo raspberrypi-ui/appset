@@ -786,7 +786,7 @@ void save_gtk3_settings (void)
             g_free (cstrdf);
             g_free (cstrdb);
             g_free (user_config_file);
-            return;
+            continue;
         }
 
         // amend entries already in file, or add if not present
