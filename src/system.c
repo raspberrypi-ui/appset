@@ -768,26 +768,7 @@ void save_gtk3_settings (void)
         check_directory (user_config_file);
 
         if (!g_file_test (user_config_file, G_FILE_TEST_IS_REGULAR))
-        {
             vsystem ("echo '@import url(\"/usr/share/themes/%s/gtk-3.0/gtk.css\");' >> %s", theme_name (dark), user_config_file);
-            vsystem ("echo '@define-color theme_selected_bg_color %s;' >> %s", cstrb, user_config_file);
-            vsystem ("echo '@define-color theme_selected_fg_color %s;' >> %s", cstrf, user_config_file);
-            vsystem ("echo '@define-color bar_bg_color %s;' >> %s", cstrbb, user_config_file);
-            vsystem ("echo '@define-color bar_fg_color %s;' >> %s", cstrbf, user_config_file);
-            vsystem ("echo '@define-color dock_bg_color %s;' >> %s", cstrdb, user_config_file);
-            vsystem ("echo '@define-color dock_fg_color %s;' >> %s", cstrdf, user_config_file);
-            vsystem ("echo '\nscrollbar button {\n\tmin-width: %dpx;\n\tmin-height: %dpx;\n}' >> %s", cur_conf.scrollbar_width, cur_conf.scrollbar_width, user_config_file);
-            vsystem ("echo '\nscrollbar slider {\n\tmin-width: %dpx;\n\tmin-height: %dpx;\n}' >> %s", cur_conf.scrollbar_width - 6, cur_conf.scrollbar_width - 6, user_config_file);
-
-            g_free (cstrf);
-            g_free (cstrb);
-            g_free (cstrbf);
-            g_free (cstrbb);
-            g_free (cstrdf);
-            g_free (cstrdb);
-            g_free (user_config_file);
-            continue;
-        }
 
         // amend entries already in file, or add if not present
         if (vsystem ("grep -q theme_selected_bg_color %s\n", user_config_file))
